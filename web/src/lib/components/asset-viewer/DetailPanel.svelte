@@ -16,6 +16,7 @@
   import { Route } from '#lib/route.ts';
   import { locale } from '#lib/stores/preferences.store.ts';
   import { getAssetMediaUrl, truncateMiddle } from '#lib/utils.ts';
+  import { fileFormatLabel, formatExposureSummary } from '#lib/utils/asset-details.ts';
   import { delay, getDimensions } from '#lib/utils/asset-utils.ts';
   import { getByteUnitString } from '#lib/utils/byte-units.ts';
   import { getCameraName } from '#lib/utils/camera-utils.ts';
@@ -43,6 +44,9 @@
   let { asset, assetFaces, currentAlbum = null }: Props = $props();
 
   let isOwner = $derived(authManager.authenticated && authManager.user.id === asset.ownerId);
+  let fileFormat = $derived(fileFormatLabel(asset.originalFileName));
+  let exposureSummary = $derived(formatExposureSummary(asset.exifInfo));
+  let hasCameraName = $derived(Boolean(asset.exifInfo?.make || asset.exifInfo?.model));
   let latlng = $derived(
     (() => {
       const lat = asset.exifInfo?.latitude;
@@ -102,6 +106,12 @@
   });
 </script>
 
+{#snippet fileFormatBadge()}
+  <span class="rounded-sm border border-gray-400/70 px-1.5 text-xs/5 font-medium tracking-wide dark:border-gray-500">
+    {fileFormat}
+  </span>
+{/snippet}
+
 {#if !assetViewerManager.isEditFacesPanelOpen}
   <section class="relative p-2">
     <div class="flex place-items-center gap-2">
@@ -158,7 +168,12 @@
 
         <div class="w-full">
           <div class="flex place-items-start justify-between gap-2 break-all whitespace-pre-wrap">
-            <Text title={asset.originalFileName}>{truncateMiddle(asset.originalFileName)}</Text>
+            <div class="flex min-w-0 flex-wrap items-center gap-2">
+              <Text title={asset.originalFileName}>{truncateMiddle(asset.originalFileName)}</Text>
+              {#if fileFormat && !hasCameraName}
+                {@render fileFormatBadge()}
+              {/if}
+            </div>
             {#if isOwner}
               <IconButton
                 icon={mdiInformationOutline}
@@ -199,68 +214,51 @@
         </div>
       </div>
 
-      {#if asset.exifInfo?.make || asset.exifInfo?.model || asset.exifInfo?.exposureTime || asset.exifInfo?.iso}
+      {#if hasCameraName}
         <div class="flex gap-4 py-4">
           <div><Icon icon={mdiCamera} size="24" /></div>
 
-          <div>
-            {#if asset.exifInfo?.make || asset.exifInfo?.model}
-              {const cameraName = $derived(getCameraName(asset.exifInfo.make, asset.exifInfo.model))}
-              <p>
-                <a
-                  href={Route.search({
-                    make: asset.exifInfo?.make ?? undefined,
-                    model: asset.exifInfo?.model ?? undefined,
-                  })}
-                  title="{$t('search_for')} {cameraName}"
-                  class="hover:text-primary"
-                >
-                  {cameraName}
-                </a>
-              </p>
+          <div class="flex flex-wrap items-center gap-2">
+            {const cameraName = $derived(getCameraName(asset.exifInfo?.make, asset.exifInfo?.model))}
+            <p>
+              <a
+                href={Route.search({
+                  make: asset.exifInfo?.make ?? undefined,
+                  model: asset.exifInfo?.model ?? undefined,
+                })}
+                title="{$t('search_for')} {cameraName}"
+                class="hover:text-primary"
+              >
+                {cameraName}
+              </a>
+            </p>
+            {#if fileFormat}
+              {@render fileFormatBadge()}
             {/if}
-
-            <div class="flex gap-2 text-sm">
-              {#if asset.exifInfo.exposureTime}
-                <p>{`${asset.exifInfo.exposureTime} s`}</p>
-              {/if}
-
-              {#if asset.exifInfo.iso}
-                <p>{`ISO ${asset.exifInfo.iso}`}</p>
-              {/if}
-            </div>
           </div>
         </div>
       {/if}
 
-      {#if asset.exifInfo?.lensModel || asset.exifInfo?.fNumber || asset.exifInfo?.focalLength}
+      {#if asset.exifInfo?.lensModel}
         <div class="flex gap-4 py-4">
           <div><Icon icon={mdiCameraIris} size="24" /></div>
 
           <div>
-            {#if asset.exifInfo?.lensModel}
-              <p>
-                <a
-                  href={Route.search({ lensModel: asset.exifInfo.lensModel })}
-                  title="{$t('search_for')} {asset.exifInfo.lensModel}"
-                  class="line-clamp-1 hover:text-primary"
-                >
-                  {asset.exifInfo.lensModel}
-                </a>
-              </p>
-            {/if}
-
-            <div class="flex gap-2 text-sm">
-              {#if asset.exifInfo?.fNumber}
-                <p>ƒ/{asset.exifInfo.fNumber.toLocaleString($locale)}</p>
-              {/if}
-
-              {#if asset.exifInfo.focalLength}
-                <p>{`${asset.exifInfo.focalLength.toLocaleString($locale)} mm`}</p>
-              {/if}
-            </div>
+            <p>
+              <a
+                href={Route.search({ lensModel: asset.exifInfo.lensModel })}
+                title="{$t('search_for')} {asset.exifInfo.lensModel}"
+                class="line-clamp-1 hover:text-primary"
+              >
+                {asset.exifInfo.lensModel}
+              </a>
+            </p>
           </div>
         </div>
+      {/if}
+
+      {#if exposureSummary}
+        <p class="pb-4 pl-10 text-sm">{exposureSummary}</p>
       {/if}
 
       <DetailPanelLocation {isOwner} {asset} />

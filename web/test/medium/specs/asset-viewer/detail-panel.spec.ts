@@ -235,6 +235,62 @@ test.describe('detail panel', () => {
     expect(api.updateAsset).toHaveBeenCalledWith({ params: { id: asset.id }, body: { rating: 5 } });
   });
 
+  test('shows the exposure row, file format, and megapixels', async ({ page, data, app }) => {
+    const asset = factory.asset({
+      originalFileName: 'ZF_0001.JPG',
+      width: 6048,
+      height: 4032,
+      exifInfo: {
+        make: 'NIKON CORPORATION',
+        model: 'NIKON Z f',
+        lensModel: 'NIKKOR Z 40mm f/2',
+        iso: 2800,
+        focalLength: 40,
+        exposureCompensation: 0,
+        fNumber: 2,
+        exposureTime: '1/250',
+        exifImageWidth: 6048,
+        exifImageHeight: 4032,
+      },
+    });
+    data.addAssets(asset);
+    await page.goto(Route.viewAsset({ id: asset.id }));
+    await app.viewer.waitForAsset(asset);
+    await app.viewer.openDetailPanel();
+
+    await expect(app.viewer.detailPanel.getByText('NIKON Z f')).toBeVisible();
+    await expect(app.viewer.detailPanel.getByText('JPEG', { exact: true })).toBeVisible();
+    await expect(app.viewer.detailPanel.getByText('NIKKOR Z 40mm f/2')).toBeVisible();
+    await expect(app.viewer.detailPanel.getByText('24 MP')).toBeVisible();
+    await expect(app.viewer.detailPanel.getByText('6048 × 4032')).toBeVisible();
+    await expect(app.viewer.detailPanel.getByText('ISO 2800 | 40 mm | 0 ev | f/2 | 1/250 s')).toBeVisible();
+  });
+
+  test('hides exposure values that are missing', async ({ page, data, app }) => {
+    const asset = factory.asset({
+      originalFileName: 'scan.png',
+      exifInfo: {
+        make: 'Flatbed',
+        model: null,
+        lensModel: null,
+        iso: null,
+        focalLength: null,
+        exposureCompensation: 0.7,
+        fNumber: null,
+        exposureTime: null,
+      },
+    });
+    data.addAssets(asset);
+    await page.goto(Route.viewAsset({ id: asset.id }));
+    await app.viewer.waitForAsset(asset);
+    await app.viewer.openDetailPanel();
+
+    await expect(app.viewer.detailPanel.getByText('PNG', { exact: true })).toBeVisible();
+    await expect(app.viewer.detailPanel.getByText('+0.7 ev')).toBeVisible();
+    await expect(app.viewer.detailPanel.getByText('ISO', { exact: true })).toHaveCount(0);
+    await expect(app.viewer.detailPanel.getByText('mm', { exact: true })).toHaveCount(0);
+  });
+
   test('camera follows the asset when moving to the next one', async ({ page, data, app }) => {
     const [canon, nikon] = [
       factory.asset({ fileCreatedAt: '2024-06-02T12:00:00.000Z', exifInfo: { make: 'Canon', model: 'EOS R5' } }),

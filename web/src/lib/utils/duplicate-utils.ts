@@ -1,4 +1,5 @@
 import { truncateMiddle } from '#lib/utils.ts';
+import { formatExposureValue } from '#lib/utils/asset-details.ts';
 import { getAssetResolution, getFileSize } from '#lib/utils/asset-utils.ts';
 import { fromISODateTime, fromISODateTimeUTC } from '#lib/utils/timeline-util.ts';
 import type { AssetResponseDto } from '@immich/sdk';
@@ -19,6 +20,7 @@ import {
   mdiMapMarkerOutline,
   mdiPanorama,
   mdiPhoneRotateLandscape,
+  mdiPlusMinusVariant,
   mdiRayStartArrow,
   mdiStarOutline,
   mdiTextBox,
@@ -182,6 +184,18 @@ const metadataFields = [
     titleKey: 'exposure_time',
     keys: ['exposureTime'],
     render: (asset, $t) => asset.exifInfo?.exposureTime || $t('unknown'),
+  },
+  {
+    icon: mdiPlusMinusVariant,
+    titleKey: 'exposure_compensation',
+    keys: ['exposureCompensation'],
+    render: (asset, $t) => {
+      const exposureCompensation = asset.exifInfo?.exposureCompensation;
+      if (exposureCompensation === null || exposureCompensation === undefined) {
+        return $t('unknown');
+      }
+      return formatExposureValue(exposureCompensation);
+    },
   },
   {
     icon: mdiTextBox,
