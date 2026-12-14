@@ -23,6 +23,7 @@ abstract final class ExifDtoConverter {
       mm: dto.focalLength.orElse(null),
       iso: dto.iso.orElse(null),
       exposureSeconds: exposureTimeToSeconds(dto.exposureTime.orElse(null)),
+      exposureCompensation: dto.exposureCompensation.orElse(null),
     );
   }
 

@@ -32,6 +32,8 @@ class RemoteExifEntity extends Table with DriftDefaultsMixin {
 
   TextColumn get exposureTime => text().nullable()();
 
+  RealColumn get exposureCompensation => real().nullable()();
+
   RealColumn get fNumber => real().nullable()();
 
   IntColumn get fileSize => integer().nullable()();
@@ -85,5 +87,6 @@ extension RemoteExifEntityDataDomainEx on RemoteExifEntityData {
     lens: lens,
     isFlipped: ExifDtoConverter.isOrientationFlipped(orientation),
     exposureSeconds: ExifDtoConverter.exposureTimeToSeconds(exposureTime),
+    exposureCompensation: exposureCompensation,
   );
 }

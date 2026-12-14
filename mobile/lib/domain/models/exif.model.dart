@@ -34,6 +34,7 @@ abstract class ExifInfo with _$ExifInfo {
     double? mm,
     int? iso,
     double? exposureSeconds,
+    double? exposureCompensation,
   }) = _ExifInfo;
 
   bool get hasCoordinates => latitude != null && longitude != null && latitude != 0 && longitude != 0;

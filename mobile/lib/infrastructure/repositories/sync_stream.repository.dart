@@ -338,6 +338,7 @@ class SyncStreamRepository extends DatabaseAccessor<Drift> with $SyncStreamRepos
             dateTimeOriginal: Value(exif.dateTimeOriginal),
             description: Value(exif.description),
             exposureTime: Value(exif.exposureTime),
+            exposureCompensation: Value(exif.exposureCompensation.orElse(null)),
             fNumber: Value(exif.fNumber),
             fileSize: Value(exif.fileSizeInByte),
             focalLength: Value(exif.focalLength),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
 import 'package:immich_mobile/domain/models/exif.model.dart';
+import 'package:immich_mobile/domain/utils/exposure_format.dart';
 import 'package:immich_mobile/extensions/platform_extensions.dart';
 import 'package:immich_mobile/generated/translations.g.dart';
 import 'package:immich_mobile/providers/infrastructure/asset.provider.dart';
@@ -183,6 +184,10 @@ class _AssetPropertiesSectionState extends ConsumerState<_AssetPropertiesSection
       _PropertyItem(label: 'Focal Length', value: exif.mm != null ? '${exif.focalLength}mm' : null),
       _PropertyItem(label: 'ISO', value: exif.iso?.toString()),
       _PropertyItem(label: 'Exposure Time', value: exif.exposureTime.isNotEmpty ? exif.exposureTime : null),
+      _PropertyItem(
+        label: 'Exposure Compensation',
+        value: exif.exposureCompensation == null ? null : formatExposureValue(exif.exposureCompensation!),
+      ),
       _PropertyItem(
         label: 'GPS Coordinates',
         value: exif.hasCoordinates ? '${exif.latitude}, ${exif.longitude}' : null,
