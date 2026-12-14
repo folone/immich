@@ -1176,6 +1176,7 @@
   "export_as_json": "Export as JSON",
   "export_database": "Export Database",
   "export_database_description": "Export the SQLite database",
+  "exposure_compensation": "Exposure Compensation",
   "exposure_time": "Exposure Time",
   "extension": "Extension",
   "external": "External",
