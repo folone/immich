@@ -41,6 +41,22 @@ void main() {
     }
   });
 
+  test('v37 exif rows gain a nullable exposure compensation column', () async {
+    final schema = await verifier.schemaAt(37);
+    final db = Drift(schema.newConnection());
+    await verifier.migrateAndValidate(db, 38);
+
+    final columns = await db
+        .customSelect('PRAGMA table_info(remote_exif_entity)')
+        .get();
+    final compensation = columns.where(
+      (row) => row.read<String>('name') == 'exposure_compensation',
+    );
+    expect(compensation, hasLength(1));
+    expect(compensation.single.read<int>('notnull'), 0);
+    await db.close();
+  });
+
   group('v35 group_date backfill', () {
     Future<List<Bucket>> loadBuckets(Drift db) => TimelineRepository(
       db,
