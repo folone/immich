@@ -1159,6 +1159,7 @@ describe(MetadataService.name, () => {
             exifImageHeight: null,
             exifImageWidth: null,
             exposureTime: tags.ExposureTime,
+            exposureCompensation: null,
             fNumber: null,
             fileSizeInByte: 123_456,
             focalLength: tags.FocalLength,
@@ -1190,6 +1191,32 @@ describe(MetadataService.name, () => {
           duration: null,
           fileCreatedAt: dateForTest,
           localDateTime: DateTime.fromISO('1970-01-01T00:00:00.000Z').toJSDate(),
+        }),
+      );
+    });
+
+    it.each([
+      { value: 0, expected: 0 },
+      { value: 0.7, expected: 0.7 },
+      { value: -1.3, expected: -1.3 },
+      { value: '+0.7', expected: 0.7 },
+      { value: '-1.3', expected: -1.3 },
+      { value: '1/3', expected: 1 / 3 },
+      { value: '-2/3', expected: -2 / 3 },
+      { value: '0', expected: 0 },
+      { value: undefined, expected: null },
+      { value: 'nope', expected: null },
+      { value: 100, expected: null },
+    ])('should store exposure compensation from $value', async ({ value, expected }) => {
+      const asset = AssetFactory.create();
+      mocks.assetJob.getForMetadataExtraction.mockResolvedValue(getForMetadataExtraction(asset));
+      mockReadTags({ ExposureCompensation: value });
+
+      await sut.handleMetadataExtraction({ id: asset.id });
+
+      expect(mocks.asset.upsertExif).toHaveBeenCalledWith(
+        expect.objectContaining({
+          exif: expect.objectContaining({ exposureCompensation: expected }),
         }),
       );
     });

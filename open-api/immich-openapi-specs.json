@@ -24509,6 +24509,15 @@
               "null"
             ]
           },
+          "exposureCompensation": {
+            "default": null,
+            "description": "Exposure compensation in EV stops",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "exposureTime": {
             "default": null,
             "description": "Exposure time",
@@ -33290,6 +33299,14 @@
             "minimum": -9007199254740991,
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "exposureCompensation": {
+            "description": "Exposure compensation in EV stops",
+            "format": "double",
+            "type": [
+              "number",
               "null"
             ]
           },

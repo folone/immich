@@ -37,6 +37,7 @@ describe(SyncRequestType.AssetExifsV1, () => {
           exifImageHeight: null,
           exifImageWidth: null,
           exposureTime: null,
+          exposureCompensation: null,
           fNumber: null,
           fileSizeInByte: null,
           focalLength: null,

@@ -81,6 +81,36 @@ export function firstDateTime(tags: ImmichTags) {
   }
 }
 
+const EXPOSURE_COMPENSATION_LIMIT = 20;
+
+const parseExposureCompensation = (value: number | string | undefined): number | null => {
+  let parsed: number | null = null;
+
+  if (typeof value === 'number') {
+    parsed = value;
+  } else if (typeof value === 'string') {
+    const trimmed = value.trim();
+    const rational = /^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/.exec(trimmed);
+    if (rational) {
+      const denominator = Number(rational[2]);
+      parsed = denominator === 0 ? null : Number(rational[1]) / denominator;
+    } else if (trimmed !== '') {
+      parsed = Number(trimmed);
+    }
+  }
+
+  if (
+    parsed === null ||
+    !Number.isFinite(parsed) ||
+    parsed < -EXPOSURE_COMPENSATION_LIMIT ||
+    parsed > EXPOSURE_COMPENSATION_LIMIT
+  ) {
+    return null;
+  }
+
+  return Object.is(parsed, -0) ? 0 : parsed;
+};
+
 const validate = <T>(value: T): NonNullable<T> | null => {
   // handle lists of numbers
   if (Array.isArray(value)) {
@@ -303,6 +333,7 @@ export class MetadataService extends BaseService {
       fps: video?.frameRate ?? validate(Number(exifTags.VideoFrameRate!)),
       iso: validate(exifTags.RecommendedExposureIndex || exifTags.StandardOutputSensitivity || exifTags.ISO) as number,
       exposureTime: exifTags.ExposureTime ?? null,
+      exposureCompensation: parseExposureCompensation(exifTags.ExposureCompensation),
       lensModel: getLensModel(exifTags),
       fNumber: validate(exifTags.FNumber),
       focalLength: validate(exifTags.FocalLength),

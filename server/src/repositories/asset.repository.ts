@@ -294,6 +294,7 @@ export class AssetRepository {
                 focalLength: ref('focalLength'),
                 iso: ref('iso'),
                 exposureTime: ref('exposureTime'),
+                exposureCompensation: ref('exposureCompensation'),
                 profileDescription: ref('profileDescription'),
                 colorspace: ref('colorspace'),
                 bitsPerSample: ref('bitsPerSample'),

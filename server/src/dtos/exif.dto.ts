@@ -22,6 +22,12 @@ export const ExifResponseSchema = z
     focalLength: z.number().meta({ format: 'double' }).nullish().default(null).describe('Focal length in mm'),
     iso: z.int().nullish().default(null).describe('ISO sensitivity'),
     exposureTime: z.string().nullish().default(null).describe('Exposure time'),
+    exposureCompensation: z
+      .number()
+      .meta({ format: 'double' })
+      .nullish()
+      .default(null)
+      .describe('Exposure compensation in EV stops'),
     latitude: z.number().meta({ format: 'double' }).nullish().default(null).describe('GPS latitude'),
     longitude: z.number().meta({ format: 'double' }).nullish().default(null).describe('GPS longitude'),
     city: z.string().nullish().default(null).describe('City name'),
@@ -52,6 +58,7 @@ export function mapExif(entity: MaybeDehydrated<Exif>): ExifResponseDto {
     focalLength: entity.focalLength,
     iso: entity.iso,
     exposureTime: entity.exposureTime,
+    exposureCompensation: entity.exposureCompensation,
     latitude: entity.latitude,
     longitude: entity.longitude,
     city: entity.city,

@@ -236,6 +236,7 @@ export class JobService extends BaseService {
                 focalLength: exif.focalLength,
                 iso: exif.iso,
                 exposureTime: exif.exposureTime,
+                exposureCompensation: exif.exposureCompensation,
                 profileDescription: exif.profileDescription,
                 rating: exif.rating,
                 fps: exif.fps,

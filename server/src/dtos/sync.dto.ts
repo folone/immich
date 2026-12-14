@@ -143,6 +143,7 @@ export class SyncAssetExifV1 extends createZodDto({
   focalLength: z.number().meta({ format: 'double' }).nullable().describe('Focal length'),
   iso: z.int().nullable().describe('ISO'),
   exposureTime: z.string().nullable().describe('Exposure time'),
+  exposureCompensation: z.number().meta({ format: 'double' }).nullish().describe('Exposure compensation in EV stops'),
   profileDescription: z.string().nullable().describe('Profile description'),
   rating: z.int().nullable().describe('Rating'),
   fps: z.number().meta({ format: 'double' }).nullable().describe('FPS'),
