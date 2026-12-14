@@ -83,6 +83,9 @@ export class AssetExifTable {
   @Column({ type: 'character varying', nullable: true })
   exposureTime!: string | null;
 
+  @Column({ type: 'double precision', nullable: true })
+  exposureCompensation!: number | null;
+
   @Column({ type: 'character varying', nullable: true, index: true })
   livePhotoCID!: string | null;
 

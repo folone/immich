@@ -105,6 +105,7 @@ export const IMMICH_TAGS = [
   'Duration',
   'EmbeddedVideoFile',
   'EmbeddedVideoType',
+  'ExposureCompensation',
   'ExposureTime',
   'FNumber',
   'FocalLength',
@@ -164,7 +165,7 @@ export const exiftoolOptions: Partial<ExifToolOptions> = {
   inferTimezoneFromDatestamps: true,
   inferTimezoneFromTimeStamp: true,
   useMWG: true,
-  numericTags: [...DefaultReadTaskOptions.numericTags, 'FocalLength', 'FileSize', 'Rotation'],
+  numericTags: [...DefaultReadTaskOptions.numericTags, 'FocalLength', 'FileSize', 'Rotation', 'ExposureCompensation'],
   /* eslint unicorn/no-array-callback-reference: off, unicorn/no-array-method-this-argument: off */
   // eslint-disable-next-line import-x/no-named-as-default-member
   geoTz: (lat, lon) => geotz.find(lat, lon)[0],

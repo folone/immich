@@ -1315,6 +1315,8 @@ export type ExifResponseDto = {
     exifImageHeight?: number | null;
     /** Image width in pixels */
     exifImageWidth?: number | null;
+    /** Exposure compensation in EV stops */
+    exposureCompensation?: number | null;
     /** Exposure time */
     exposureTime?: string | null;
     /** F-number (aperture) */
@@ -3652,6 +3654,8 @@ export type SyncAssetExifV1 = {
     exifImageHeight: number | null;
     /** Exif image width */
     exifImageWidth: number | null;
+    /** Exposure compensation in EV stops */
+    exposureCompensation?: number | null;
     /** Exposure time */
     exposureTime: string | null;
     /** F number */

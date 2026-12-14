@@ -25,6 +25,7 @@ export class AssetExifFactory {
       exifImageHeight: 420,
       exifImageWidth: 42,
       exposureTime: null,
+      exposureCompensation: null,
       fileSizeInByte: 69,
       fNumber: 1.7,
       focalLength: 4.38,
